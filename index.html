@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11.º Circuito de Ajedrez Campeones Mundiales · Escuela de Ajedrez Guspeca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2238; --navy-2:#173353; --ink:#14202e; --muted:#5d6b7c; --line:#e3e7ec; --bg:#f5f3ee;
+  --card:#ffffff; --gold:#b8892b; --gold-2:#d9b25f; --gold-soft:#fbf3e1; --up:#1d7a4d; --down:#b53a2e;
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+button,input{font:inherit;color:inherit}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#0b1a2c 0%,var(--navy) 45%,var(--navy-2) 100%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.07;
+  background:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/56px 56px;
+  -webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 100%);mask-image:linear-gradient(100deg,transparent 30%,#000 100%)}
+.hero-in{position:relative;max-width:1320px;margin:0 auto;padding:38px 22px 84px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2)}
+.eyebrow svg{width:18px;height:18px;fill:var(--gold-2)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(28px,4.6vw,48px);line-height:1.08;margin:12px 0 10px;letter-spacing:-.01em;max-width:820px}
+h1 em{font-style:normal;color:var(--gold-2)}
+.hero p{margin:0;color:#c9d4e1;max-width:720px;font-size:15px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12px;font-weight:500;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e5ecf4}
+.pill.gold{background:rgba(217,178,95,.16);border-color:rgba(217,178,95,.45);color:#f3dcaa}
+
+/* ---------- Tabs ---------- */
+.tabs-wrap{position:sticky;top:0;z-index:30;margin-top:-52px;padding:0 22px}
+.tabs{max-width:1320px;margin:0 auto;display:flex;gap:6px;padding:6px;background:#fff;border-radius:14px;
+  box-shadow:0 10px 30px -12px rgba(15,34,56,.35),0 0 0 1px rgba(15,34,56,.06);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;border:0;background:transparent;cursor:pointer;padding:12px 18px;border-radius:10px;font-weight:600;font-size:15px;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,color .15s}
+.tab:hover{background:#f1f3f6;color:var(--ink)}
+.tab .n{font-size:12px;font-weight:600;min-width:24px;padding:2px 7px;border-radius:999px;background:#eef1f5;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff}
+.tab[aria-selected="true"] .n{background:var(--gold);color:#fff}
+
+main{max-width:1320px;margin:0 auto;padding:26px 22px 40px}
+
+/* ---------- Category header ---------- */
+.cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:6px 0 18px}
+.cat-head h2{font-family:var(--serif);font-size:32px;margin:0;line-height:1.1}
+.cat-head .sub{color:var(--muted);font-size:14px;margin-top:4px}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat .k{font-size:12px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.stat .v{font-family:var(--serif);font-size:26px;font-weight:700;margin-top:4px;line-height:1.1}
+.stat .d{font-size:13px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat.gold{background:var(--gold-soft);border-color:#efdcb2}
+.stat.gold .v{color:#8a6419}
+
+/* ---------- Podium ---------- */
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:14px;align-items:end;margin-bottom:26px}
+.pod{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;overflow:hidden}
+.pod .medal{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:18px;color:#fff;margin-bottom:12px}
+.pod.p1{padding-top:26px;padding-bottom:22px;background:linear-gradient(160deg,#fffaf0,#fff 60%);border-color:#ead39d;box-shadow:0 14px 34px -18px rgba(184,137,43,.55)}
+.pod.p1::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.p1 .medal{background:linear-gradient(145deg,#d9b25f,#a97a1f)}
+.p2 .medal{background:linear-gradient(145deg,#b9c2cc,#7f8a97)}
+.p3 .medal{background:linear-gradient(145deg,#d59a6a,#9c5f33)}
+.pod .nm{font-weight:700;font-size:16px;line-height:1.25;min-height:40px}
+.pod .pts{display:flex;align-items:baseline;gap:6px;margin-top:10px}
+.pod .pts b{font-family:var(--serif);font-size:34px;line-height:1}
+.pod.p1 .pts b{font-size:40px;color:#8a6419}
+.pod .pts span{color:var(--muted);font-size:13px}
+.pod .foot{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:#eef1f5;color:#47566a;white-space:nowrap}
+.tag.up{background:#e4f3ea;color:var(--up)} .tag.down{background:#f8e7e4;color:var(--down)}
+.tag.bf{background:var(--gold-soft);color:#8a6419}
+
+/* ---------- Toolbar ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+.search{position:relative;flex:1 1 260px;max-width:380px}
+.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:10px;background:#fafbfc;outline:none;transition:border-color .15s,box-shadow .15s}
+.search input:focus{border-color:#9fb1c6;box-shadow:0 0 0 3px rgba(23,51,83,.1);background:#fff}
+.search svg{position:absolute;left:11px;top:50%;width:16px;height:16px;transform:translateY(-50%);stroke:#8794a3}
+.seg{display:inline-flex;background:#f0f2f5;border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:10px 16px;border-bottom:1px solid var(--line);background:#fcfcfd}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* ---------- Table ---------- */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:11px 10px;text-align:center;white-space:nowrap}
+thead th.bf{background:#8a6419;color:#fff}
+thead th.tot{background:#0a1828}
+td{padding:10px 10px;border-bottom:1px solid #edf0f3;text-align:center;white-space:nowrap;font-size:14px}
+th.l,td.l{text-align:left}
+.full th.hist,.full td.hist,.full .c-elo{padding-left:6px;padding-right:6px}
+.full thead th{letter-spacing:.01em;font-size:11px}
+.full td.hist{font-size:13.5px}
+.c-pos{width:52px}
+td.c-pos{font-weight:700;color:var(--muted)}
+.c-name{min-width:210px}
+th.c-pos,td.c-pos,th.c-name,td.c-name{position:sticky;z-index:1}
+th.c-pos,td.c-pos{left:0} th.c-name,td.c-name{left:52px}
+thead th.c-pos,thead th.c-name{z-index:3}
+td.c-pos,td.c-name{background:#fff}
+td.c-name{box-shadow:inset -1px 0 0 #edf0f3}
+.nm{font-weight:600}
+.ttl{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:5px;background:var(--navy);color:#fff;margin-right:6px;vertical-align:1px}
+.new{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:var(--gold);color:#fff;margin-left:6px;vertical-align:1px}
+.elo{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:1px}
+td.h{color:#2b3a4b} td.h.z{color:#c3cad3}
+td.bf{background:var(--gold-soft);font-weight:700;color:#8a6419}
+td.bf.z{color:#d8c79f;font-weight:400}
+td.tot{font-weight:800;font-size:15px;background:#f4f6f9}
+td.prev{color:var(--muted)}
+.mv{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:13px}
+.mv.up{color:var(--up)} .mv.down{color:var(--down)} .mv.eq{color:#a8b1bc;font-weight:500}
+.mv svg{width:10px;height:10px;fill:currentColor}
+tbody tr:hover td{background:#f8fafc} tbody tr:hover td.bf{background:#f8ecd0} tbody tr:hover td.tot{background:#ebeff4}
+tr.top td.c-pos{color:#fff}
+tr.top td.c-pos span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:13px}
+tr.r1 td.c-pos span{background:linear-gradient(145deg,#d9b25f,#a97a1f)}
+tr.r2 td.c-pos span{background:linear-gradient(145deg,#b9c2cc,#7f8a97)}
+tr.r3 td.c-pos span{background:linear-gradient(145deg,#d59a6a,#9c5f33)}
+mark{background:#ffe7a3;color:inherit;border-radius:3px;padding:0 1px}
+.empty{padding:36px 16px;text-align:center;color:var(--muted)}
+
+/* compact mode */
+.compact .hist,.compact .c-elo{display:none}
+.compact .elo{display:block}
+.full .elo{display:none}
+.compact tbody tr.row{cursor:pointer}
+.chev{display:none}
+.compact .chev{display:inline-block;width:14px;height:14px;margin-left:6px;stroke:#9aa5b2;vertical-align:-2px;transition:transform .2s}
+tr.open .chev{transform:rotate(180deg)}
+tr.detail td{background:#fafbfc;text-align:left;white-space:normal;padding:12px 14px 14px 62px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:4px 9px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.chip b{margin-left:4px}
+.chip.bfc{background:var(--gold-soft);border-color:#ecd7a6;color:#7a5813}
+.detail .ant{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.detail .none{color:var(--muted);font-size:13px}
+
+.note{display:flex;gap:12px;margin-top:22px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;color:#455468;font-size:13.5px}
+footer{max-width:1320px;margin:0 auto;padding:6px 22px 40px;color:#8793a2;font-size:12.5px}
+
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .podium{grid-template-columns:1fr;align-items:stretch}
+  .pod.p1{order:-1}
+  .pod .nm{min-height:0}
+  .pod{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:14px;padding:14px 16px}
+  .pod.p1{padding:16px}
+  .pod .medal{margin:0;grid-row:span 2}
+  .pod .pts{margin:0;grid-row:span 2;grid-column:3;flex-direction:column;align-items:flex-end;gap:0}
+  .pod .pts b,.pod.p1 .pts b{font-size:28px}
+  .pod .foot{margin-top:4px;grid-column:2}
+}
+@media (max-width:560px){
+  body{font-size:14px}
+  .hero-in{padding:28px 16px 76px}
+  .tabs-wrap{padding:0 12px}
+  .tabs{gap:4px;padding:5px}
+  .tab{flex:1 1 0;padding:10px 4px;font-size:14px}
+  .tab .n{display:none}
+  .pill{font-size:11px;padding:5px 9px}
+  .hero p{font-size:14px}
+  .stat .k{font-size:11px}
+  .compact .prev{display:none}
+  .stat .d{white-space:normal}
+  thead th{white-space:normal;font-size:10.5px;letter-spacing:.02em;line-height:1.2}
+  td.c-name{min-width:140px}
+  td.bf,td.tot{padding-left:5px;padding-right:5px}
+  .legend{gap:10px;font-size:12px}
+  main{padding:20px 12px 30px}
+  .cat-head h2{font-size:26px}
+  .stat{padding:12px}
+  .stat .v{font-size:22px}
+  .c-name{min-width:0}
+  td.c-name{white-space:normal;min-width:160px}
+  td,thead th{padding:9px 7px}
+  .c-pos{width:42px} th.c-name,td.c-name{left:42px}
+  .toolbar{padding:12px}
+  .search{max-width:none}
+  tr.detail td{padding-left:16px}
+  footer{padding:6px 12px 30px}
+}
+
+@media print{
+  @page{size:landscape;margin:10mm}
+  body{background:#fff;font-size:11px}
+  .tabs-wrap,.toolbar,.podium,.stats,.chev{display:none!important}
+  .hero{background:#fff;color:var(--ink)} .hero::before{display:none}
+  .hero-in{padding:0 0 8px} .hero p{color:var(--muted)} .eyebrow{color:#8a6419} h1{font-size:22px} h1 em{color:#8a6419}
+  .pill{border-color:#ccc;color:#333;background:#fff}
+  main{padding:0}
+  .panel{border:0}
+  .hist,.c-elo{display:table-cell!important}
+  .elo{display:none!important}
+  tr.detail{display:none}
+  td,thead th{padding:4px 5px;font-size:10px}
+  thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td.bf,td.tot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th.c-pos,td.c-pos,th.c-name,td.c-name{position:static}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="eyebrow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2.2 2.2 0 0 1 1 4.16V7h2v2h-2v1.2c1.9.7 3.2 2.3 3.2 4.3 0 1.1-.4 2.1-1 2.9l1.3 2.1H7.5l1.3-2.1c-.6-.8-1-1.8-1-2.9 0-2 1.3-3.6 3.2-4.3V9H9V7h2v-.84A2.2 2.2 0 0 1 12 2Zm-6 19h12v1.5H6V21Z"/></svg>
+      Escuela de Ajedrez Guspeca
+    </span>
+    <h1>11.º Circuito de Ajedrez <em>Campeones Mundiales</em></h1>
+    <p>Clasificación general acumulada después de 11 torneos. La jornada más reciente es el torneo <strong style="color:#f3dcaa">Bobby Fischer</strong>.</p>
+    <div class="meta">
+      <span class="pill gold">Jornada 11 · Bobby Fischer</span>
+      <span class="pill">Puntos hasta el 8.º lugar</span>
+      <span class="pill">Secundaria y Preparatoria en Juvenil</span>
+      <span class="pill">Universidad en Abierta</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs-wrap" aria-label="Categorías">
+  <div class="tabs" role="tablist" id="tabs"></div>
+</nav>
+
+<main id="main">
+  <section>
+    <div class="cat-head">
+      <div>
+        <h2 id="catName"></h2>
+        <div class="sub" id="catSub"></div>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+    <div class="podium" id="podium"></div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Buscar jugador…" autocomplete="off" aria-label="Buscar jugador">
+        </label>
+        <div class="seg" role="group" aria-label="Vista de la tabla">
+          <button id="vCompact" aria-pressed="true">Resumen</button>
+          <button id="vFull" aria-pressed="false">Detalle por torneo</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--gold)"></i>Bobby Fischer (jornada 11)</span>
+        <span><i style="background:#0a1828"></i>Total acumulado</span>
+        <span style="color:var(--up);font-weight:600">▲ sube</span>
+        <span style="color:var(--down);font-weight:600">▼ baja</span>
+        <span class="compact-hint" id="hint">Toca un jugador para ver sus puntos por torneo</span>
+      </div>
+      <div class="scroll">
+        <table id="tbl"></table>
+      </div>
+    </div>
+
+    <div class="note">
+      <div><strong>Cómo leer la tabla.</strong> Las primeras diez columnas corresponden a los torneos históricos del circuito y la columna dorada al 11.º torneo, Bobby Fischer. El total suma las 11 jornadas. Solo se otorgan puntos hasta el 8.º lugar de cada torneo. Un punto (·) indica que no hubo puntos en ese torneo.</div>
+    </div>
+  </section>
+</main>
+
+<footer>Escuela de Ajedrez Guspeca · 11.º Circuito de Ajedrez Campeones Mundiales · La clasificación conserva el historial previo y agrega los puntos de la jornada 11.</footer>
+
+<script>
+const DATA = {"torneos":["Steinitz","Lasker","Capablanca","Alekhine","Euwe","Botvinnik","Smislov","Tal","Petrosian","Spassky","Bobby Fischer"],"categorias":[{"id":"abierta","nombre":"Abierta","jugadores":[{"pos":1,"name":"Onofre Morales Mario Alberto","elo":1473,"prev":1,"total":530,"pts":[60,null,null,100,80,60,50,50,80,50,null]},{"pos":2,"name":"Lara Mondragon Sebastian","elo":1750,"prev":2,"total":500,"pts":[null,null,null,null,100,100,100,60,100,40,null]},{"pos":3,"name":"Medina Velasco Jose Angel","elo":1752,"prev":7,"total":270,"pts":[50,null,null,null,null,null,70,null,null,80,70]},{"pos":4,"name":"Gonzalez Gonzalez Luis Fernando","elo":1620,"prev":8,"total":260,"pts":[null,null,null,70,70,40,null,null,null,null,80]},{"pos":5,"name":"Hernandez Zetina Angel de Jesus","elo":1415,"prev":3,"total":255,"pts":[null,null,null,null,40,5,30,70,50,60,null]},{"pos":6,"name":"Luna Vera Oswaldo","elo":null,"prev":9,"total":250,"pts":[null,null,60,15,25,null,60,10,null,null,80]},{"pos":7,"name":"Perez Estrella Francisco Javier","elo":null,"prev":4,"total":245,"pts":[null,null,null,80,60,5,null,40,60,null,null]},{"pos":8,"name":"Colunga Ochoa Pablo","elo":1766,"prev":5,"total":230,"pts":[null,null,100,60,null,70,null,null,null,null,null]},{"pos":9,"name":"Moreno Olvera Zidanne","elo":1674,"prev":6,"total":230,"pts":[null,null,null,null,null,80,80,null,null,70,null]},{"pos":10,"name":"Reyes Ayala Salvador","elo":1685,"prev":11,"total":185,"pts":[null,null,null,null,null,null,40,15,40,30,60]},{"pos":11,"name":"Moreno Chavez Misael Jeshua","elo":1510,"prev":10,"total":160,"pts":[null,80,80,null,null,null,null,null,null,null,null]},{"pos":12,"name":"Villalpando Rodriguez Alberto","elo":1500,"prev":12,"total":110,"pts":[30,null,null,null,10,null,null,30,25,15,null]},{"pos":13,"name":"Flores Alvarez Juan Enrique","elo":1865,"prev":13,"total":100,"pts":[100,null,null,null,null,null,null,null,null,null,null]},{"pos":14,"name":"MN Resindez Hernandez Gerardo","elo":1967,"prev":14,"total":100,"pts":[null,100,null,null,null,null,null,null,null,null,null]},{"pos":15,"name":"Pérez Miguel José Gustavo","elo":null,"prev":null,"total":100,"pts":[null,null,null,null,null,null,null,null,null,null,100]},{"pos":16,"name":"CM Fortanelli Rios Juan Manuel","elo":2021,"prev":15,"total":80,"pts":[null,null,null,null,null,null,null,80,null,null,null]},{"pos":17,"name":"Osornio Gonzalez Emmanuel Alexander","elo":1650,"prev":16,"total":80,"pts":[80,null,null,null,null,null,null,null,null,null,null]},{"pos":18,"name":"Mondragon Herrera Itzkautli","elo":1602,"prev":17,"total":70,"pts":[70,null,null,null,null,null,null,null,null,null,null]},{"pos":19,"name":"Pacheco Basaldua Carlos Joan","elo":null,"prev":18,"total":70,"pts":[null,null,70,null,null,null,null,null,null,null,null]},{"pos":20,"name":"Rocha Barriento Josue Alejandro","elo":null,"prev":19,"total":70,"pts":[null,70,null,null,null,null,null,null,null,null,null]},{"pos":21,"name":"León Resendiz Benjamin","elo":1775,"prev":20,"total":60,"pts":[null,40,null,null,5,15,null,null,null,null,null]},{"pos":22,"name":"Carrillo Basaldua Alberto","elo":null,"prev":null,"total":50,"pts":[null,null,null,null,null,null,null,null,null,null,50]},{"pos":23,"name":"Dorantes Carmona Adrian","elo":1546,"prev":21,"total":50,"pts":[null,null,null,null,null,50,null,null,null,null,null]},{"pos":24,"name":"Jaime Vega Simon","elo":null,"prev":22,"total":50,"pts":[null,50,null,null,null,null,null,null,null,null,null]},{"pos":25,"name":"Alvarez Nieto Julio Cesar","elo":null,"prev":null,"total":40,"pts":[null,null,null,null,null,null,null,null,null,null,40]},{"pos":26,"name":"Martinez Osornio Francisco Javie","elo":null,"prev":23,"total":30,"pts":[null,null,null,null,30,null,null,null,null,null,null]},{"pos":27,"name":"Bonilla Estevez Guillermo","elo":null,"prev":24,"total":25,"pts":[25,null,null,null,null,null,null,null,null,null,null]},{"pos":28,"name":"Estrada Gonzalez Jorge","elo":1833,"prev":25,"total":25,"pts":[null,null,null,null,null,null,null,null,null,25,null]},{"pos":29,"name":"Gonzalez Cervantes Victor Giovani","elo":1635,"prev":26,"total":25,"pts":[null,null,null,null,null,null,25,null,null,null,null]},{"pos":30,"name":"Loyola Romero Fernando","elo":null,"prev":27,"total":25,"pts":[null,null,null,null,null,null,null,25,null,null,null]},{"pos":31,"name":"Vazquez Rodriguez Ricardo Israel","elo":null,"prev":null,"total":25,"pts":[null,null,null,null,null,null,null,null,null,null,25]},{"pos":32,"name":"Cabrera Valeriano Salvador","elo":null,"prev":28,"total":20,"pts":[null,null,null,null,null,null,15,5,null,null,null]},{"pos":33,"name":"Leon Martinez Andres Rodolfo","elo":null,"prev":29,"total":10,"pts":[null,null,null,null,null,null,null,null,null,10,null]},{"pos":34,"name":"Mier y concha Huerta Daniel Ales","elo":null,"prev":30,"total":10,"pts":[null,null,null,null,null,10,null,null,null,null,null]},{"pos":35,"name":"Herrera García Armando","elo":null,"prev":31,"total":5,"pts":[null,null,null,5,null,null,null,null,null,null,null]},{"pos":36,"name":"Leon Cortes Saulo Andres","elo":null,"prev":32,"total":5,"pts":[null,null,null,null,null,null,null,null,null,5,null]},{"pos":37,"name":"Martinez Lopez Alberto","elo":null,"prev":33,"total":5,"pts":[null,null,null,5,null,null,null,null,null,null,null]},{"pos":38,"name":"Mendoza Romero Francisco","elo":null,"prev":34,"total":5,"pts":[null,null,null,null,5,null,null,null,null,null,null]}]},{"id":"femenil","nombre":"Femenil","jugadores":[{"pos":1,"name":"García Zepeda Elizabeth","elo":null,"prev":1,"total":790,"pts":[100,80,80,100,null,80,70,100,100,80,null]},{"pos":2,"name":"WCM García Ortega Natalia Belén","elo":1830,"prev":2,"total":670,"pts":[100,null,null,null,null,100,100,100,70,100,100]},{"pos":3,"name":"Acosta Perez Jade Fernanda","elo":null,"prev":3,"total":460,"pts":[null,80,null,100,80,null,100,null,100,null,null]},{"pos":4,"name":"Mendez Garduzo Paulina Mayte","elo":null,"prev":4,"total":300,"pts":[null,100,null,100,100,null,null,null,null,null,null]},{"pos":5,"name":"Galvan Anguiano Victoria","elo":null,"prev":5,"total":200,"pts":[null,100,null,null,null,null,null,null,null,100,null]},{"pos":6,"name":"Ortiz Macías Sarai","elo":null,"prev":6,"total":200,"pts":[null,null,null,null,null,null,null,100,null,100,null]},{"pos":7,"name":"Bonfil Ortiz Shaolin","elo":null,"prev":7,"total":180,"pts":[null,null,null,80,100,null,null,null,null,null,null]},{"pos":8,"name":"Gaona Garrido Estefania","elo":1535,"prev":8,"total":170,"pts":[70,null,null,null,null,null,null,null,null,100,null]},{"pos":9,"name":"Barron Rodriguez Camila","elo":null,"prev":9,"total":100,"pts":[null,100,null,null,null,null,null,null,null,null,null]},{"pos":10,"name":"Gonzalez Calva Sophia","elo":null,"prev":10,"total":100,"pts":[null,100,null,null,null,null,null,null,null,null,null]},{"pos":11,"name":"Guerrero Lavastida Rebeca","elo":null,"prev":11,"total":100,"pts":[100,null,null,null,null,null,null,null,null,null,null]},{"pos":12,"name":"Resendiz Turbi Miley Jireh","elo":1700,"prev":12,"total":100,"pts":[null,null,100,null,null,null,null,null,null,null,null]},{"pos":13,"name":"Álvarez Rodríguez Melba Adali","elo":null,"prev":null,"total":100,"pts":[null,null,null,null,null,null,null,null,null,null,100]},{"pos":14,"name":"Gonzales Resendiz Jessica","elo":1690,"prev":13,"total":80,"pts":[80,null,null,null,null,null,null,null,null,null,null]},{"pos":15,"name":"Leon Silva Melanie Ailen","elo":null,"prev":14,"total":70,"pts":[null,70,null,null,null,null,null,null,null,null,null]},{"pos":16,"name":"Zepeda Narvaez Mariana","elo":null,"prev":15,"total":70,"pts":[null,null,null,70,null,null,null,null,null,null,null]}]},{"id":"juvenil","nombre":"Juvenil","jugadores":[{"pos":1,"name":"Collin Soto Victor Manuel","elo":1545,"prev":2,"total":430,"pts":[70,30,null,null,null,80,70,null,null,100,80]},{"pos":2,"name":"Aguilar Estrada Gustavo Daniel","elo":1748,"prev":1,"total":415,"pts":[25,60,50,10,null,100,40,100,30,null,null]},{"pos":3,"name":"Teodoro Alejo Angel","elo":1503,"prev":4,"total":340,"pts":[15,null,null,5,50,70,100,null,null,null,100]},{"pos":4,"name":"Pintor Gonzalez Osmar Gadiel","elo":1600,"prev":3,"total":270,"pts":[100,null,null,null,100,70,null,null,null,null,null]},{"pos":5,"name":"Fajardo Samperio Gerardo Emanuel","elo":null,"prev":12,"total":180,"pts":[null,null,null,50,null,null,60,null,null,null,70]},{"pos":6,"name":"Aguilar Estrada Adrian","elo":1800,"prev":11,"total":145,"pts":[40,null,30,40,null,5,null,null,null,null,30]},{"pos":7,"name":"Marañon Hernandez Jesus Alberto","elo":null,"prev":5,"total":140,"pts":[null,null,null,null,null,null,null,null,60,80,null]},{"pos":8,"name":"Ortiz Hernandez René","elo":null,"prev":6,"total":130,"pts":[60,null,null,null,null,null,null,70,null,null,null]},{"pos":9,"name":"Ortiz Macías Saul","elo":null,"prev":7,"total":130,"pts":[null,null,null,null,null,null,null,60,null,70,null]},{"pos":10,"name":"Acosta Perez Edwin Jhon","elo":1626,"prev":8,"total":120,"pts":[null,null,null,25,15,null,80,null,null,null,null]},{"pos":11,"name":"Arteaga García Mateo","elo":null,"prev":9,"total":120,"pts":[null,null,null,null,null,null,null,50,70,null,null]},{"pos":12,"name":"Esquivel Ruiz David","elo":null,"prev":10,"total":120,"pts":[null,null,null,null,null,40,null,80,null,null,null]},{"pos":13,"name":"Barron Rodriguez Diego Anonio","elo":null,"prev":13,"total":100,"pts":[null,100,null,null,null,null,null,null,null,null,null]},{"pos":14,"name":"Flores Tello Juan Pablo","elo":null,"prev":14,"total":100,"pts":[null,null,null,null,null,null,null,null,100,null,null]},{"pos":15,"name":"Juarez Sanchez Tadeo","elo":null,"prev":15,"total":80,"pts":[null,80,null,null,null,null,null,null,null,null,null]},{"pos":16,"name":"Reyes Pedrizco Marcel Isaac","elo":null,"prev":16,"total":80,"pts":[null,null,null,null,80,null,null,null,null,null,null]},{"pos":17,"name":"Romero García Eduardo","elo":null,"prev":17,"total":80,"pts":[80,null,null,null,null,null,null,null,null,null,null]},{"pos":18,"name":"Ugalde Miranda Alexis","elo":null,"prev":18,"total":80,"pts":[null,null,null,null,null,null,null,null,80,null,null]},{"pos":19,"name":"Barron Rodriguez Eduardo","elo":null,"prev":19,"total":70,"pts":[null,70,null,null,null,null,null,null,null,null,null]},{"pos":20,"name":"Manjarrez Otero Isaac","elo":null,"prev":20,"total":60,"pts":[null,null,null,null,null,null,null,null,null,60,null]},{"pos":21,"name":"Rodriguez Bruno","elo":null,"prev":21,"total":50,"pts":[50,null,null,null,null,null,null,null,null,null,null]},{"pos":22,"name":"Uribe Nuñez Yerik Antonio","elo":null,"prev":22,"total":50,"pts":[null,null,null,null,null,null,50,null,null,null,null]},{"pos":23,"name":"Vaca Aguilera Angel Alexis","elo":null,"prev":23,"total":50,"pts":[null,null,null,null,null,null,null,null,50,null,null]},{"pos":24,"name":"Martinez Perez Alejandro","elo":null,"prev":24,"total":40,"pts":[null,null,null,null,null,null,null,40,null,null,null]},{"pos":25,"name":"Perez Olguin Gael Alfredo","elo":null,"prev":25,"total":40,"pts":[null,null,40,null,null,null,null,null,null,null,null]},{"pos":26,"name":"Moreno Camarena Juan Luciano","elo":null,"prev":26,"total":30,"pts":[null,null,null,null,null,null,null,30,null,null,null]}]},{"id":"infantil","nombre":"Infantil","jugadores":[{"pos":1,"name":"Recoder Medellin Marcelo Santiag","elo":null,"prev":1,"total":380,"pts":[100,null,80,100,null,100,null,null,null,null,null]},{"pos":2,"name":"Rodriguez Valle Leonardo","elo":null,"prev":2,"total":320,"pts":[null,70,null,100,null,80,null,null,70,null,null]},{"pos":3,"name":"Aguilar Estrada Eduardo","elo":null,"prev":3,"total":270,"pts":[100,70,null,30,null,70,null,null,null,null,null]},{"pos":4,"name":"LLop Alegría Bernando Eliseo","elo":null,"prev":4,"total":215,"pts":[80,50,null,60,null,25,null,null,null,null,null]},{"pos":5,"name":"Recoder Medellin Luis Felipe","elo":null,"prev":5,"total":210,"pts":[70,60,null,null,50,30,null,null,null,null,null]},{"pos":6,"name":"De Santiago Cabrera Diego Nicolas","elo":null,"prev":6,"total":160,"pts":[60,null,100,null,null,null,null,null,null,null,null]},{"pos":7,"name":"Camacho Martinez Jose Mateo","elo":null,"prev":7,"total":100,"pts":[null,null,null,null,100,null,null,null,null,null,null]},{"pos":8,"name":"Gonzalez Chan Ivan Josue","elo":null,"prev":8,"total":100,"pts":[null,null,null,null,null,null,null,null,100,null,null]},{"pos":9,"name":"Martinez Leon Marcos","elo":null,"prev":9,"total":100,"pts":[null,null,null,null,null,100,null,null,null,null,null]},{"pos":10,"name":"Martinez Nestor Ian Marco","elo":null,"prev":10,"total":100,"pts":[null,100,null,null,null,null,null,null,null,null,null]},{"pos":11,"name":"Resendiz Rodruiguez Santiago","elo":null,"prev":11,"total":100,"pts":[null,null,null,null,null,null,null,null,100,null,null]},{"pos":12,"name":"Rojas Alselmo Victor","elo":null,"prev":12,"total":100,"pts":[null,null,null,null,null,null,null,null,null,100,null]},{"pos":13,"name":"Camacho Martinez Marian Eliente","elo":null,"prev":13,"total":80,"pts":[null,null,null,null,80,null,null,null,null,null,null]},{"pos":14,"name":"Resendiz Rodriguez Santiago","elo":null,"prev":14,"total":80,"pts":[null,null,null,80,null,null,null,null,null,null,null]},{"pos":15,"name":"Cabello Layseca Manuel Alonso","elo":null,"prev":15,"total":70,"pts":[null,null,null,70,null,null,null,null,null,null,null]},{"pos":16,"name":"Martinez Herrera Francisco Javie","elo":null,"prev":16,"total":70,"pts":[null,null,null,null,70,null,null,null,null,null,null]},{"pos":17,"name":"Arriaga Jimenez Kaleb","elo":null,"prev":17,"total":60,"pts":[null,null,null,null,null,null,null,null,60,null,null]},{"pos":18,"name":"Martinez Herrera Abraham","elo":null,"prev":18,"total":60,"pts":[null,null,null,null,60,null,null,null,null,null,null]},{"pos":19,"name":"Ruiz Lopez Amalli Esequiel","elo":null,"prev":19,"total":60,"pts":[null,null,null,null,null,60,null,null,null,null,null]},{"pos":20,"name":"Mancilla Martinez Leonel","elo":1530,"prev":20,"total":50,"pts":[null,null,null,null,null,50,null,null,null,null,null]},{"pos":21,"name":"Nieto Camacho Alexis Emiliano","elo":null,"prev":21,"total":50,"pts":[null,null,null,null,50,null,null,null,null,null,null]},{"pos":22,"name":"Martinez Leon Elayas","elo":null,"prev":22,"total":40,"pts":[null,null,null,null,null,40,null,null,null,null,null]}]}]};
+const T = DATA.torneos;            // 11 torneos, el último es Bobby Fischer
+const BF = T.length - 1;
+const TITLES = ["WCM","CM","MN"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+let cur = DATA.categorias[0], view = window.innerWidth < 900 ? "compact" : "full", query = "";
+
+function splitTitle(n){
+  const p = n.split(" ");
+  return TITLES.includes(p[0]) ? [p[0], p.slice(1).join(" ")] : ["", n];
+}
+function nameHTML(r, hl){
+  const [t, n] = splitTitle(r.name);
+  let shown = esc(n);
+  if (hl){
+    const i = norm(n).indexOf(norm(hl));
+    if (i >= 0) shown = esc(n.slice(0,i)) + "<mark>" + esc(n.slice(i, i+hl.length)) + "</mark>" + esc(n.slice(i+hl.length));
+  }
+  return (t ? `<span class="ttl">${t}</span>` : "") + `<span class="nm">${shown}</span>` + (r.prev == null ? `<span class="new">NUEVO</span>` : "");
+}
+const arrow = d => `<svg viewBox="0 0 10 10"><path d="${d>0?"M5 1 9.5 9h-9z":"M5 9 .5 1h9z"}"/></svg>`;
+function moveHTML(r){
+  if (r.prev == null) return `<span class="new" style="margin:0">NUEVO</span>`;
+  const d = r.prev - r.pos;
+  if (d > 0) return `<span class="mv up">${arrow(1)}${d}</span>`;
+  if (d < 0) return `<span class="mv down">${arrow(-1)}${-d}</span>`;
+  return `<span class="mv eq">—</span>`;
+}
+function moveTag(r){
+  if (r.prev == null) return `<span class="tag bf">Nuevo</span>`;
+  const d = r.prev - r.pos;
+  if (d > 0) return `<span class="tag up">▲ ${d} lugar${d>1?"es":""}</span>`;
+  if (d < 0) return `<span class="tag down">▼ ${-d} lugar${d<-1?"es":""}</span>`;
+  return `<span class="tag">Se mantiene</span>`;
+}
+function short(n){ const p = splitTitle(n)[1].split(" "); return p.length > 2 ? p.slice(2).join(" ").split(" ")[0] + " " + p[0] : p.join(" "); }
+
+function renderTabs(){
+  $("#tabs").innerHTML = DATA.categorias.map(c =>
+    `<button class="tab" role="tab" data-id="${c.id}" aria-selected="${c===cur}">${c.nombre}<span class="n">${c.jugadores.length}</span></button>`).join("");
+  $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => select(b.dataset.id, true));
+}
+
+function renderHead(){
+  const J = cur.jugadores, lead = J[0];
+  $("#catName").textContent = "Categoría " + cur.nombre;
+  $("#catSub").textContent = `${J.length} participantes · Líder: ${splitTitle(lead.name)[1]} (${lead.total} pts)`;
+
+  const bfPts = J.reduce((s,r)=>s+(r.pts[BF]||0),0);
+  const bfPlayers = J.filter(r=>r.pts[BF]);
+  const bfTop = bfPlayers.slice().sort((a,b)=>b.pts[BF]-a.pts[BF])[0];
+  const nuevos = J.filter(r=>r.prev==null).length;
+  const best = J.filter(r=>r.prev!=null).map(r=>({r,d:r.prev-r.pos})).sort((a,b)=>b.d-a.d)[0];
+
+  $("#stats").innerHTML = `
+    <div class="stat"><div class="k">Participantes</div><div class="v">${J.length}</div><div class="d">${nuevos ? nuevos + (nuevos>1?" nuevos":" nuevo") + " en esta jornada" : "Sin altas nuevas"}</div></div>
+    <div class="stat gold"><div class="k">Puntuaron en Bobby Fischer</div><div class="v">${bfPlayers.length}</div><div class="d">${bfTop ? "Mejor: " + esc(short(bfTop.name)) + " · " + bfTop.pts[BF] + " pts" : "Sin puntos en esta categoría"}</div></div>
+    <div class="stat"><div class="k">Mayor ascenso</div><div class="v">${best && best.d>0 ? "▲ " + best.d : "—"}</div><div class="d">${best && best.d>0 ? esc(short(best.r.name)) + " · ahora " + best.r.pos + ".º" : "Nadie subió de lugar"}</div></div>
+    <div class="stat"><div class="k">Ventaja del líder</div><div class="v">${lead.total - J[1].total} pts</div><div class="d">sobre ${esc(short(J[1].name))}</div></div>`;
+
+  const pod = i => {
+    const r = J[i], played = r.pts.filter(Boolean).length;
+    return `<div class="pod p${i+1}">
+      <div class="medal">${i+1}</div>
+      <div class="nm">${nameHTML(r)}</div>
+      <div class="pts"><b>${r.total}</b><span>pts</span></div>
+      <div class="foot">${moveTag(r)}<span class="tag">${played} torneo${played>1?"s":""} con puntos</span>${r.pts[BF]?`<span class="tag bf">+${r.pts[BF]} en B. Fischer</span>`:""}</div>
+    </div>`;
+  };
+  $("#podium").innerHTML = pod(1) + pod(0) + pod(2);
+}
+
+function renderTable(){
+  const tbl = $("#tbl");
+  tbl.className = view;
+  $("#hint").style.display = view === "compact" ? "" : "none";
+  const head = `<thead><tr>
+    <th class="c-pos">#</th><th class="c-name l">Participante</th><th class="c-elo">Elo</th>
+    ${T.slice(0,BF).map(t=>`<th class="hist">${t}</th>`).join("")}
+    <th class="bf">B. Fischer</th><th class="tot">Total</th><th class="prev">Ant.</th><th>Mov.</th></tr></thead>`;
+  const rows = cur.jugadores.filter(r => !query || norm(r.name).includes(norm(query)));
+  const body = rows.map(r => {
+    const top = r.pos <= 3 ? ` top r${r.pos}` : "";
+    return `<tr class="row${top}" data-pos="${r.pos}">
+      <td class="c-pos"><span>${r.pos}</span></td>
+      <td class="c-name l">${nameHTML(r, query)}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>${r.elo?`<span class="elo">Elo ${r.elo}</span>`:""}</td>
+      <td class="c-elo">${r.elo ?? "<span style='color:#c3cad3'>—</span>"}</td>
+      ${r.pts.slice(0,BF).map(p=>`<td class="hist h${p?"":" z"}">${p ?? "·"}</td>`).join("")}
+      <td class="bf${r.pts[BF]?"":" z"}">${r.pts[BF] ?? "·"}</td>
+      <td class="tot">${r.total}</td>
+      <td class="prev">${r.prev ?? "—"}</td>
+      <td>${moveHTML(r)}</td></tr>`;
+  }).join("");
+  tbl.innerHTML = head + `<tbody>${body || `<tr><td colspan="17" class="empty">Ningún jugador coincide con “${esc(query)}” en ${cur.nombre}.</td></tr>`}</tbody>`;
+
+  tbl.querySelectorAll("tr.row").forEach(tr => tr.onclick = () => {
+    if (view !== "compact") return;
+    const nx = tr.nextElementSibling;
+    if (nx && nx.classList.contains("detail")){ nx.remove(); tr.classList.remove("open"); return; }
+    const r = cur.jugadores.find(x => x.pos == tr.dataset.pos);
+    const chips = r.pts.map((p,i)=>p?`<span class="chip${i===BF?" bfc":""}">${T[i]}<b>${p}</b></span>`:"").join("");
+    const ant = `<div class="ant">Lugar anterior: <b>${r.prev ?? "nuevo en el circuito"}</b>${r.elo?` · Elo <b>${r.elo}</b>`:""}</div>`;
+    const d = document.createElement("tr");
+    d.className = "detail";
+    d.innerHTML = `<td colspan="17">${ant}<div class="chips">${chips || '<span class="none">Sin puntos registrados</span>'}</div></td>`;
+    tr.after(d); tr.classList.add("open");
+  });
+}
+
+function setView(v){
+  view = v;
+  $("#vCompact").setAttribute("aria-pressed", v==="compact");
+  $("#vFull").setAttribute("aria-pressed", v==="full");
+  renderTable();
+}
+function select(id, push){
+  cur = DATA.categorias.find(c=>c.id===id) || DATA.categorias[0];
+  if (push) history.replaceState(null, "", "#" + cur.id);
+  document.title = `${cur.nombre} · 11.º Circuito de Ajedrez Campeones Mundiales`;
+  renderTabs(); renderHead(); renderTable();
+}
+
+$("#vCompact").onclick = () => setView("compact");
+$("#vFull").onclick = () => setView("full");
+$("#q").addEventListener("input", e => { query = e.target.value.trim(); renderTable(); });
+window.addEventListener("hashchange", () => select(location.hash.slice(1)));
+window.addEventListener("beforeprint", () => { if (view === "compact"){ view = "full"; renderTable(); view = "compact"; } });
+window.addEventListener("afterprint", () => renderTable());
+
+$("#vCompact").setAttribute("aria-pressed", view==="compact");
+$("#vFull").setAttribute("aria-pressed", view==="full");
+select(location.hash.slice(1) || "abierta");
+</script>
+</body>
+</html>
